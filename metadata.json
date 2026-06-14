@@ -1,0 +1,6 @@
+{
+  "name": "EsVerbos - Spanish Verbs Trainer",
+  "description": "An interactive Spanish verb learning and training application featuring 71 essential verbs, daily reading themes with Spanish-Armenian translations, and 5 interactive grammar games.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

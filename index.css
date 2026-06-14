@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #FF6B6B;
+  --color-primary-dark: #E05A5A;
+  --color-secondary: #4D96FF;
+  --color-secondary-dark: #3A85EE;
+  --color-accent: #6BCB77;
+  --color-warning: #FFD93D;
+  --color-dark: #2D3436;
+  --color-light: #F9FAFB;
+  --color-vibrant-bg: #F0F2F5;
+  --font-sans: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out forwards;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .animate-shake {
+    animation: shake 0.4s ease-in-out;
+  }
+
+  /* Vibrant Theme Custom Layout Components */
+  .vibrant-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+  }
+
+  .vibrant-header {
+    background: white;
+    border-bottom: 4px solid #FF6B6B;
+  }
+
+  .vibrant-verb-item {
+    padding: 10px;
+    background: #f8f9fa;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+
+  .vibrant-verb-item:hover {
+    border-color: #FF6B6B;
+    background: #fff5f5;
+  }
+
+  .vibrant-verb-item-selected {
+    border-color: #FF6B6B !important;
+    background: #fff5f5 !important;
+  }
+
+  .vibrant-conjugation-panel {
+    padding: 20px;
+    background: #F9FAFB;
+    border-radius: 15px;
+    border-left: 5px solid #4D96FF;
+  }
+
+  .vibrant-sentence-row {
+    padding: 12px 15px;
+    background: #fff;
+    border: 1px solid #edf2f7;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .vibrant-sentence-row:hover {
+    background: #fdfdfd;
+    border-color: #4D96FF;
+  }
+
+  .vibrant-game-card {
+    background: white;
+    border: 2px solid #eee;
+    border-radius: 20px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: all 0.2s ease-in-out;
+  }
+
+  .vibrant-game-card:hover {
+    border-color: #6BCB77;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(107, 203, 119, 0.15);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+/* Hide scrollbars for cleaner layouts */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Multi-line clamp for matching game card texts */
+.truncate-2-lines {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
